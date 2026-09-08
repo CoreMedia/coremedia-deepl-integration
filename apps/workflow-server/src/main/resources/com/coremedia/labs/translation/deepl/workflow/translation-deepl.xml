@@ -111,12 +111,12 @@
       <Else successor="GetTargetSiteManagerGroup"/>
     </If>
 
-    <AutomatedTask class="com.coremedia.labs.translation.deepl.workflow.GetGlobalSiteManagerGroupAction" successor="AutoMerge">
-      <Action class="com.coremedia.translate.workflow.GetSiteManagerGroupAction"
+
+    <AutomatedTask name="GetTargetSiteManagerGroup" successor="AutoMerge">
+      <Action class="com.coremedia.labs.translation.deepl.workflow.GetGlobalSiteManagerGroupAction"
               siteVariable="targetSiteId"
               siteManagerGroupVariable="targetSiteManagerGroup"/>
     </AutomatedTask>
-
 
     <AutomatedTask name="AutoMerge" successor="SendToTranslationService">
       <Action class="com.coremedia.translate.workflow.CreateTranslationTreeDataAction"
@@ -155,8 +155,6 @@
       <Rights>
         <Grant variable="targetSiteManagerGroup"
                rights="read, write, accept, complete, cancel"/>
-<!--        <Grant group="translation-manager-role"
-               rights="read, write, accept, complete, cancel"/>-->
       </Rights>
 
       <EntryAction class="com.coremedia.translate.workflow.ExtractPerformerAction"
