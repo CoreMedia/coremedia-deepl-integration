@@ -5,6 +5,8 @@ interface Deepl_properties {
   TranslationDeepl_description: string,
   TranslationDeepl_field_createProject_label: string;
   TranslationDeepl_field_createProject_tooltip: string;
+  TranslationDeepl_task_SendToTranslationService_displayName: string,
+  TranslationDeepl_task_Review_displayName: string,
   TranslationDeepl_state_rollbackTranslation_displayName: string,
   TranslationDeepl_state_finishTranslation_displayName: string,
 
@@ -32,6 +34,8 @@ const Deepl_properties: Deepl_properties = {
   TranslationDeeplDirect_description: "AI Translation with DeepL",
   TranslationDeepl_field_createProject_label: "Create Project",
   TranslationDeepl_field_createProject_tooltip: "Create a project with all modified content when workflow is finished",
+  TranslationDeepl_task_SendToTranslationService_displayName: "Waiting for translation service",
+  TranslationDeepl_task_Review_displayName: "Review",
   TranslationDeepl_state_rollbackTranslation_displayName: "Reject changes",
   TranslationDeepl_state_finishTranslation_displayName: "Finish content Localization",
   SUCCESS_singular_text: "The translation result has successfully been imported.",

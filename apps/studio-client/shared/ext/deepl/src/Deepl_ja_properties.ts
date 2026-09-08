@@ -3,6 +3,8 @@ import Deepl_properties from "./Deepl_properties";
 Object.assign(Deepl_properties, {
   TranslationDeepl_description: "DeepLによる翻訳",
   TranslationDeepl_displayName: "DeepLによる翻訳",
+  TranslationDeepl_task_SendToTranslationService_displayName: "DeepLに送信",
+  TranslationDeepl_task_Review_displayName: "レビュー",
 
   SUCCESS_singular_text: "翻訳結果は正常にインポートされました。",
   SUCCESS_plural_text: "翻訳結果が正常にインポートされました。",

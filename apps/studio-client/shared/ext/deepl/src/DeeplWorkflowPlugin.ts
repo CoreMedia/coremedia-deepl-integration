@@ -79,13 +79,18 @@ getDeeplReviewedTranslationWorkflowPlugin().then((workflowPlugin) => {
 });
 
 const getDeeplReviewedTranslationWorkflowLocalization = async (): Promise<WorkflowLocalizationConfig> => {
+  const localize = await getLocalizer(Deepl_properties);
   return {
-    displayName: Deepl_properties.TranslationDeepl_displayName,
-    description: Deepl_properties.TranslationDeepl_description,
+    displayName: localize("TranslationDeepl_displayName"),
+    description: localize("TranslationDeepl_description"),
     svgIcon: deeplWorkflowIcon,
     states: {
-      finishTranslation: Deepl_properties.TranslationDeepl_state_finishTranslation_displayName,
-      rollbackTranslation: Deepl_properties.TranslationDeepl_state_rollbackTranslation_displayName
+      finishTranslation: localize("TranslationDeepl_state_finishTranslation_displayName"),
+      rollbackTranslation: localize("TranslationDeepl_state_rollbackTranslation_displayName"),
+    },
+    tasks: {
+      Review: localize("TranslationDeepl_task_Review_displayName"),
+      SendToTranslationService: localize("TranslationDeepl_task_SendToTranslationService_displayName"),
     }
   };
 };
@@ -129,9 +134,10 @@ getDeeplDirectTranslationWorkflowPlugin().then((workflowPlugin) => {
 });
 
 const getDeeplDirectTranslationWorkflowLocalization = async (): Promise<WorkflowLocalizationConfig> => {
+  const localize = await getLocalizer(Deepl_properties);
   return {
-    displayName: Deepl_properties.TranslationDeeplDirect_displayName,
-    description: Deepl_properties.TranslationDeeplDirect_description,
+    displayName: localize("TranslationDeeplDirect_displayName"),
+    description: localize("TranslationDeeplDirect_description"),
     svgIcon: deeplWorkflowIcon,
   };
 };
