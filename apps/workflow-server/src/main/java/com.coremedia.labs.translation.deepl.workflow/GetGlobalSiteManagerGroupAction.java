@@ -18,6 +18,10 @@ import java.util.List;
 import static java.lang.invoke.MethodHandles.lookup;
 import static org.slf4j.LoggerFactory.getLogger;
 
+/*
+This action retrieves the common site manager groups for a list of sites and stores them in a process variable.
+ If the process variable is atomic, only the first group will be stored, and a warning will be logged if there are multiple groups.
+ */
 public class GetGlobalSiteManagerGroupAction extends SpringAwareLongAction {
   private static final Logger LOG = getLogger(lookup().lookupClass());
 
