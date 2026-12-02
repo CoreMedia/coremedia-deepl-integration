@@ -111,10 +111,17 @@ public class DeeplTranslationService {
     if (config.getPassAsIsTargetLocales().contains(languageTag)) {
       return languageTag;
     }
-    if (config.getFallbackLocalesForLanguages().containsKey(languageTag)) {
-      return config.getFallbackLocalesForLanguages().get(languageTag);
+    Map<String, String> fallbackLocales = config.getFallbackLocalesForLanguages();
+    if (fallbackLocales.containsKey(languageTag)) {
+      return fallbackLocales.get(languageTag);
     }
-    return targetLocale.getLanguage();
+    // a country variant DeepL does not support (e.g. "en-DE") falls back like its language
+    // (default: "en" -> "en-GB", "pt" -> "pt-PT"), because DeepL rejects "en" and "pt" as target languages
+    String language = targetLocale.getLanguage();
+    if (fallbackLocales.containsKey(language)) {
+      return fallbackLocales.get(language);
+    }
+    return language;
   }
 
   private void handleFile(File file) throws Exception {
